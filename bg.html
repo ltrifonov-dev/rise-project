@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISE – Устойчивост, независимост и умения за овластяване</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .lang-switcher {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2b5876 100%);
+      color: #fff;
+      padding: 4rem 1.25rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+    .project-id {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .formula-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+    .f-pill {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .f-pill.result {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .f-op { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .meta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quiz-q {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .eu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .eu-flag {
+      background: #003399;
+      color: #ffcc00;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">RISE <span>Erasmus+</span></div>
+      <nav>
+        <a href="#about">За проекта</a>
+        <a href="#cascade">Каскаден модел</a>
+        <a href="#curriculum">Програми (S1–S5 и T1–T6)</a>
+        <a href="#quiz">Тренажор</a>
+        <a href="#resources">Ресурси и инструменти</a>
+      </nav>
+      <div class="lang-switcher">
+        <a href="index.html" class="lang-btn">EN</a>
+        <a href="bg.html" class="lang-btn active">BG</a>
+        <a href="pt.html" class="lang-btn">PT</a>
+        <a href="sl.html" class="lang-btn">SL</a>
+        <a href="bs.html" class="lang-btn">BS</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge">Стратегическо партньорство по „Еразъм+“ • 2025–2027</div>
+      <h1>Изграждане на отговорна независимост при младежи на 15–18 години</h1>
+      <p>RISE подкрепя учители, родители и ученици в прехода от свръхродителство и „спасяване“ към структурирана автономия, устойчивост и умения за справяне.</p>
+      <div class="project-id">Проект по програма „Еразъм+“ KA220-SCH (2025-1-PT01-KA220-SCH-000349625)</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="formula-box">
+      <h2>Формулата на RISE за отговорна независимост</h2>
+      <div class="formula-row">
+        <div class="f-pill">Способност</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Отговорност</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Подкрепа</div>
+        <div class="f-op">=</div>
+        <div class="f-pill result">Отговорна независимост</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <h2>Партньори в консорциума</h2>
+      <div class="grid-4">
+        <div class="card"><span class="meta">Португалия</span><h3>AEG1 и JumpIN HUB</h3></div>
+        <div class="card"><span class="meta">Словения</span><h3>SOLSKI и LIFE4YOU</h3></div>
+        <div class="card"><span class="meta">България</span><h3>НТГ – Пловдив (NHSC, водещ WP3) и NEWSKILLS</h3></div>
+        <div class="card"><span class="meta">Босна и Херцеговина</span><h3>PRVA и EDUKOPRO (водещ A2)</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cascade">
+    <h2>Каскаден модел на прилагане</h2>
+    <div class="grid-4">
+      <div class="card"><span class="meta">30 ноември – 2 декември 2026 г.</span><h3>1. LTTA обучение в Пловдив</h3><p>18 участници (по 2 учители от партньор + 2 обучители) тестват програмата и стават национални RISE обучители.</p></div>
+      <div class="card"><span class="meta">Декември 2026 – Януари 2027 г.</span><h3>2. Пилотно обучение на учители</h3><p>15 учители на държава (общо 60) преминават 18 часа в 3 сесии по Модули M1–M7.</p></div>
+      <div class="card"><span class="meta">1 февруари – 31 март 2027 г.</span><h3>3. Ученически лаборатории</h3><p>Поне 40 ученици на държава (общо 160) участват в 2 лаборатории × 4 часа и среща за проследяване след 2 седмици.</p></div>
+      <div class="card"><span class="meta">Март – Май 2027 г.</span><h3>4. Подобрения и RISE Café</h3><p>Обратната връзка влиза в Регистъра за подобрения (B7.1), а ученици и учители водят RISE Café срещи с родители.</p></div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <h2>Учебна програма за ученици и програма за учители</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('students', this)">Ученическа програма (S1–S5)</button>
+      <button class="tab-btn" onclick="showTab('teachers', this)">Програма за учители (T1–T6)</button>
+    </div>
+    <div id="tab-students" class="module-list">
+      <div class="card"><span class="meta">Общ модул (S1–S5) • 35–45 мин.</span><h3>Начало: Стартиране на моето RISE пътуване</h3><p>Въвежда отговорната независимост и личната карта Starting Snapshot (15 твърдения, без оценки и сравнения).</p></div>
+      <div class="card"><span class="meta">Област S1 • 60 мин.</span><h3>Модул 1: Познавай себе си, вярвай си</h3><p>Разпознаване на стреса, прилагане на пътеката RESET с карти A–F и градивен вътрешен диалог.</p></div>
+      <div class="card"><span class="meta">Област S2 • 60 мин.</span><h3>Модул 2: Вземай собствени решения</h3><p>Разделяне на задачите на стъпки чрез 5-етапната карта: Организирай, Проучи, Реши, Потърси подкрепа, Действай.</p></div>
+      <div class="card"><span class="meta">Област S3 • 60 мин.</span><h3>Модул 3: Готов за следващата стъпка</h3><p>Планиране на близки цели с картата My Future Route и адаптиране при неочаквани промени.</p></div>
+      <div class="card"><span class="meta">Област S4 • 60 мин.</span><h3>Модул 4: Открий своя глас</h3><p>Упражняване на конструктивно себеотстояване и поставяне на граници чрез ролеви сценарии 1–4.</p></div>
+      <div class="card"><span class="meta">Област S5 • 60 мин.</span><h3>Модул 5: Независим, но не сам</h3><p>Разграничаване на подкрепата от поемането на контрол и картографиране на доверени възрастни и услуги.</p></div>
+      <div class="card"><span class="meta">Общ модул (S1–S5) • 35–45 мин. + среща след 2 седмици</span><h3>Закриване: Моят RISE план за действие</h3><p>Сравнение на началния и финалния профил (Тогава и сега) и поставяне на двуседмична цел.</p></div>
+    </div>
+    <div id="tab-teachers" class="module-list" style="display:none;">
+      <div class="card"><span class="meta">Област T1</span><h3>M1: Как изглежда свръхродителството в училище</h3><p>Разграничаване на подкрепата и насочването от контрола, спасяването и изземването.</p></div>
+      <div class="card"><span class="meta">Област T2</span><h3>M2: От учителска подкрепа към ученическа отговорност</h3><p>Преработване на учебни задачи за постепенно прехвърляне на отговорността.</p></div>
+      <div class="card"><span class="meta">Област T3</span><h3>M3: Целенасочено преподаване на стратегии за справяне</h3><p>Репетиция на ситуации за справяне и изграждане на меню със стратегии за класа.</p></div>
+      <div class="card"><span class="meta">Област T4</span><h3>M4: Ученически глас и себеотстояване</h3><p>Прилагане на рутината „Попитай, изслушай, отговори“ и фрази за себеотстояване.</p></div>
+      <div class="card"><span class="meta">Област T5</span><h3>M5: Работа със семействата</h3><p>Комуникация с родителите, която пази автономията на ученика, и подготовка за RISE Café.</p></div>
+      <div class="card"><span class="meta">Област T6</span><h3>M6: Безопасна независимост и приобщаване</h3><p>Адаптиране на задачите за различни потребности и следване на процедурите за закрила.</p></div>
+      <div class="card"><span class="meta">Общ T1–T6</span><h3>M7: Планиране и прилагане</h3><p>Изграждане на 90-дневен цикъл на прилагане и план за провеждане на лабораториите.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Мини-тренажор: Подкрепа или изземване?</h2>
+    <div class="quiz-box">
+      <div class="quiz-q">Казус: 16-годишен ученик се паникьосва преди устна презентация и казва: „Не мога да го направя, моля ви, оценете само слайдовете ми.“ Каква е реакцията в духа на RISE?</div>
+      <button class="quiz-opt" onclick="checkAnswer(false, 'Това е „спасяване“ – премахва дискомфорта временно, но лишава ученика от опит за справяне.')">Съгласявате се веднага и го освобождавате от представяне, за да не се стресира.</button>
+      <button class="quiz-opt" onclick="checkAnswer(true, 'Точно така! Валидирате емоцията, като запазвате структурираната отговорност и избора.')">Признавате напрежението, напомняте стратегия за пауза (RESET) и давате избор (напр. представяне пред малка група или с помощни карти).</button>
+      <button class="quiz-opt" onclick="checkAnswer(false, 'Така се изисква автономия, без да се преподават и подкрепят стратегии за справяне.')">Казвате, че всички се притесняват, и настоявате да представи веднага без промени.</button>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Наръчници и инструменти за прилагане (WP3)</h2>
+    <div class="module-list">
+      <div class="card"><span class="meta">Ръководство WP3/A3</span><h3>Част А: Наръчник за обучение на учители</h3><p>Пълни планове за сесиите (3×6 ч.) и карти за фасилитиране на ученическите лаборатории (2×4 ч.).</p></div>
+      <div class="card"><span class="meta">Ръководство WP3/A2</span><h3>Част Б: Комплект инструменти за прилагане</h3><p>Работен процес, правила по GDPR, индикатори за качество (цел 80% ≥ 4.0/5.0) и формуляри.</p></div>
+      <div class="card"><span class="meta">LTTA и Сесия 3</span><h3>B4.1 Формуляр за обратна връзка от дейности</h3><p>Оценява яснота, време, ангажираност, приобщаване и приложимост в клас.</p></div>
+      <div class="card"><span class="meta">Преди и след обучението</span><h3>B4.3 и B4.5 Въпросници за учители</h3><p>Анонимна самооценка по T1–T6 с личен код (напр. MA07BG) и оценка на обучението.</p></div>
+      <div class="card"><span class="meta">Преди Лаборатория 1</span><h3>B5.1 Информационно писмо и съгласие на родители</h3><p>Необвиняващо писмо до родителите и декларация за съгласие по GDPR за ученици под 18 г.</p></div>
+      <div class="card"><span class="meta">Лаборатории 1 и 2</span><h3>B5.2 и B5.3 Присъствен списък и ученическа анкета</h3><p>Отчита присъствието (40 ученици/държава) и събира анонимна обратна връзка от учениците.</p></div>
+      <div class="card"><span class="meta">Отчетност и ревизия</span><h3>B6.1 и B7.1 Национален доклад и Регистър за подобрения</h3><p>Обобщава резултатите от националния пилот и предложенията за финалната версия на ресурсите.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="eu-badge"><span class="eu-flag">★ EU ★</span> RISE – 2025-1-PT01-KA220-SCH-000349625</div>
+      <p>Съфинансирано от Европейския съюз. Изразените възгледи и мнения обаче принадлежат изцяло на техния(ите) автор(и) и не отразяват непременно възгледите и мненията на Европейския съюз или на Португалската национална агенция за образование и обучение по програма „Еразъм+“. За тях не носи отговорност нито Европейският съюз, нито предоставящият орган.</p>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(tab, btn) {
+      document.getElementById('tab-students').style.display = tab === 'students' ? 'grid' : 'none';
+      document.getElementById('tab-teachers').style.display = tab === 'teachers' ? 'grid' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function checkAnswer(isCorrect, feedbackText) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+      fb.style.color = isCorrect ? '#166534' : '#991b1b';
+      fb.textContent = feedbackText;
+    }
+  </script>
+</body>
+</html>

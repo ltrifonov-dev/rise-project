@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISE – Resiliência, Independência e Competências para o Empoderamento</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .lang-switcher {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2b5876 100%);
+      color: #fff;
+      padding: 4rem 1.25rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+    .project-id {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .formula-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+    .f-pill {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .f-pill.result {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .f-op { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .meta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quiz-q {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .eu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .eu-flag {
+      background: #003399;
+      color: #ffcc00;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">RISE <span>Erasmus+</span></div>
+      <nav>
+        <a href="#about">Sobre o RISE</a>
+        <a href="#cascade">Modelo em Cascata</a>
+        <a href="#curriculum">Programas (S1–S5 e T1–T6)</a>
+        <a href="#quiz">Simulador</a>
+        <a href="#resources">Recursos e Instrumentos</a>
+      </nav>
+      <div class="lang-switcher">
+        <a href="index.html" class="lang-btn">EN</a>
+        <a href="bg.html" class="lang-btn">BG</a>
+        <a href="pt.html" class="lang-btn active">PT</a>
+        <a href="sl.html" class="lang-btn">SL</a>
+        <a href="bs.html" class="lang-btn">BS</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge">Parceria Estratégica Erasmus+ • 2025–2027</div>
+      <h1>Promover a Independência Responsável em Jovens dos 15 aos 18 Anos</h1>
+      <p>O RISE apoia professores, pais e alunos na transição da superproteção para a autonomia estruturada, resiliência e estratégias de adaptação.</p>
+      <div class="project-id">Projeto Erasmus+ KA220-SCH (2025-1-PT01-KA220-SCH-000349625)</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="formula-box">
+      <h2>A Fórmula RISE para a Independência Responsável</h2>
+      <div class="formula-row">
+        <div class="f-pill">Capacidade</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Responsabilidade</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Apoio</div>
+        <div class="f-op">=</div>
+        <div class="f-pill result">Independência Responsável</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <h2>Parceiros do Consórcio</h2>
+      <div class="grid-4">
+        <div class="card"><span class="meta">Portugal</span><h3>AEG1 e JumpIN HUB</h3></div>
+        <div class="card"><span class="meta">Eslovénia</span><h3>SOLSKI e LIFE4YOU</h3></div>
+        <div class="card"><span class="meta">Bulgária</span><h3>NHSC (Líder WP3) e NEWSKILLS</h3></div>
+        <div class="card"><span class="meta">Bósnia e Herzegovina</span><h3>PRVA e EDUKOPRO (Líder A2)</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cascade">
+    <h2>Modelo de Implementação em Cascata</h2>
+    <div class="grid-4">
+      <div class="card"><span class="meta">30 nov – 2 dez 2026</span><h3>1. LTTA em Plovdiv</h3><p>18 participantes (2 professores por parceiro + 2 formadores) testam o Currículo e preparam-se como Formadores Nacionais RISE.</p></div>
+      <div class="card"><span class="meta">Dez 2026 – Jan 2027</span><h3>2. Formação Piloto de Professores</h3><p>15 professores por país (60 no total) completam 18 horas em 3 sessões baseadas nos Módulos M1–M7.</p></div>
+      <div class="card"><span class="meta">1 fev – 31 mar 2027</span><h3>3. Laboratórios de Empoderamento</h3><p>Pelo menos 40 alunos por país (160 no total) participam em 2 Laboratórios × 4 horas e numa sessão de acompanhamento após 2 semanas.</p></div>
+      <div class="card"><span class="meta">Mar – Mai 2027</span><h3>4. Melhoria e RISE Café</h3><p>O feedback alimenta o Registo de Melhorias (B7.1), culminando na revisão dos REA e nas sessões RISE Café com os pais.</p></div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <h2>Explorador do Currículo e Programa Educativo</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('students', this)">Currículo dos Alunos (S1–S5)</button>
+      <button class="tab-btn" onclick="showTab('teachers', this)">Programa de Professores (T1–T6)</button>
+    </div>
+    <div id="tab-students" class="module-list">
+      <div class="card"><span class="meta">Transversal (S1–S5) • 35–45 min</span><h3>Abertura: Iniciar a Minha Jornada RISE</h3><p>Apresenta a independência responsável e o perfil privado Starting Snapshot (15 afirmações, sem notas ou comparações).</p></div>
+      <div class="card"><span class="meta">Domínio S1 • 60 min</span><h3>Módulo 1: Conhece-te, Confia em Ti</h3><p>Reconhecer sinais de stress, usar o percurso RESET com os Cartões A–F e praticar o diálogo interno construtivo.</p></div>
+      <div class="card"><span class="meta">Domínio S2 • 60 min</span><h3>Módulo 2: Toma as Tuas Próprias Decisões</h3><p>Dividir tarefas em etapas através de 5 passos: Organizar, Explorar, Decidir, Procurar Apoio, Agir.</p></div>
+      <div class="card"><span class="meta">Domínio S3 • 60 min</span><h3>Módulo 3: Preparado para o que Vem a Seguir</h3><p>Mapear objetivos próximos com o Mapa da Minha Rota Futura e adaptar-se a mudanças inesperadas.</p></div>
+      <div class="card"><span class="meta">Domínio S4 • 60 min</span><h3>Módulo 4: Encontra a Tua Voz</h3><p>Praticar a autodefesa respeitosa e definir limites através dos Cartões de Cenário 1–4.</p></div>
+      <div class="card"><span class="meta">Domínio S5 • 60 min</span><h3>Módulo 5: Independente, Não Sozinho</h3><p>Distinguir apoio de substituição e mapear adultos de confiança e serviços locais.</p></div>
+      <div class="card"><span class="meta">Transversal (S1–S5) • 35–45 min + check-in</span><h3>Encerramento: O Meu Plano de Ação RISE</h3><p>Comparar os perfis inicial e final (Antes e Agora) e definir um objetivo pessoal para duas semanas.</p></div>
+    </div>
+    <div id="tab-teachers" class="module-list" style="display:none;">
+      <div class="card"><span class="meta">Domínio T1</span><h3>M1: A Superproteção na Escola</h3><p>Distinguir apoio e orientação de controlo, resgate e substituição.</p></div>
+      <div class="card"><span class="meta">Domínio T2</span><h3>M2: Do Apoio Docente à Autonomia do Aluno</h3><p>Redesenhar tarefas de sala de aula para transferir responsabilidade gradualmente.</p></div>
+      <div class="card"><span class="meta">Domínio T3</span><h3>M3: Ensinar Estratégias de Adaptação</h3><p>Praticar cenários de coping e criar um Menu de Estratégias para a turma.</p></div>
+      <div class="card"><span class="meta">Domínio T4</span><h3>M4: Voz do Aluno e Autodefesa</h3><p>Implementar a rotina Perguntar, Ouvir, Responder e iniciadores de frases de autodefesa.</p></div>
+      <div class="card"><span class="meta">Domínio T5</span><h3>M5: Trabalhar com as Famílias</h3><p>Comunicação com as famílias que protege a autonomia do aluno e preparação para o RISE Café.</p></div>
+      <div class="card"><span class="meta">Domínio T6</span><h3>M6: Independência Segura e Inclusão</h3><p>Adaptar tarefas às diferentes necessidades e seguir os procedimentos de proteção escolar.</p></div>
+      <div class="card"><span class="meta">Transversal T1–T6</span><h3>M7: Planeamento e Implementação</h3><p>Conceber o ciclo de implementação de 90 dias e o plano para os Laboratórios.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Minissimulador: Apoio ou Substituição?</h2>
+    <div class="quiz-box">
+      <div class="quiz-q">Cenário: Um aluno de 16 anos bloqueia antes de uma apresentação oral e diz: 'Não consigo fazer isto, avalie apenas os meus diapositivos.' Qual é a resposta RISE?</div>
+      <button class="quiz-opt" onclick="checkAnswer(false, "Isto é 'resgate' — remove o desconforto a curto prazo, mas impede o desenvolvimento de estratégias de adaptação.")">Concordar imediatamente e dispensá-lo da apresentação para evitar o stress.</button>
+      <button class="quiz-opt" onclick="checkAnswer(true, 'Correto! Valida a emoção mantendo a responsabilidade estruturada e a escolha.')">Reconhecer o stress, lembrar uma estratégia de pausa (RESET) e oferecer escolha (ex.: apresentar a um pequeno grupo ou usar cartões de apoio).</button>
+      <button class="quiz-opt" onclick="checkAnswer(false, 'Exige autonomia sem ensinar nem apoiar estratégias de coping.')">Dizer que todos ficam nervosos e insistir que apresente imediatamente sem ajustes.</button>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Kit de Ferramentas e Instrumentos (WP3)</h2>
+    <div class="module-list">
+      <div class="card"><span class="meta">Manual WP3/A3</span><h3>Parte A: Kit de Formação de Professores</h3><p>Planos completos das sessões (3×6h) e cartões de facilitação para os Laboratórios (2×4h).</p></div>
+      <div class="card"><span class="meta">Manual WP3/A2</span><h3>Parte B: Conjunto de Implementação</h3><p>Fluxo de trabalho, regras RGPD, indicadores de qualidade (meta 80% ≥ 4.0/5.0) e instrumentos.</p></div>
+      <div class="card"><span class="meta">LTTA e Sessão 3</span><h3>B4.1 Formulário de Teste de Atividades</h3><p>Avalia clareza, tempo, envolvimento, inclusão e viabilidade em sala de aula.</p></div>
+      <div class="card"><span class="meta">Pré e Pós-Formação</span><h3>B4.3 e B4.5 Questionários de Professores</h3><p>Autoavaliação anónima T1–T6 com código pessoal (ex.: MA07PT) e avaliação da formação.</p></div>
+      <div class="card"><span class="meta">Antes do Lab 1</span><h3>B5.1 Carta Informativa e Consentimento</h3><p>Carta não culpabilizante aos encarregados de educação e consentimento RGPD para menores de 18 anos.</p></div>
+      <div class="card"><span class="meta">Laboratórios 1 e 2</span><h3>B5.2 e B5.3 Registo de Presenças e Questionário</h3><p>Regista a participação (40 alunos/país) e recolhe avaliações anónimas dos alunos.</p></div>
+      <div class="card"><span class="meta">Relatórios e Revisão</span><h3>B6.1 e B7.1 Relatório Nacional e Registo de Melhorias</h3><p>Consolida as evidências do piloto nacional e as propostas para a edição final dos REA.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="eu-badge"><span class="eu-flag">★ EU ★</span> RISE – 2025-1-PT01-KA220-SCH-000349625</div>
+      <p>Cofinanciado pela União Europeia. Os pontos de vista e as opiniões expressas são as do(s) autor(es) e não refletem necessariamente a posição da União Europeia ou da Agência Nacional Erasmus+ Educação e Formação. Nem a União Europeia nem a autoridade que concede a subvenção podem ser responsabilizadas por essas opiniões.</p>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(tab, btn) {
+      document.getElementById('tab-students').style.display = tab === 'students' ? 'grid' : 'none';
+      document.getElementById('tab-teachers').style.display = tab === 'teachers' ? 'grid' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function checkAnswer(isCorrect, feedbackText) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+      fb.style.color = isCorrect ? '#166534' : '#991b1b';
+      fb.textContent = feedbackText;
+    }
+  </script>
+</body>
+</html>

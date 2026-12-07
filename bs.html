@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISE – Otpornost, nezavisnost i vještine za osnaživanje</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2c5282;
+      --accent: #d97706;
+      --accent-bg: #fef3c7;
+      --teal: #0d9488;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .lang-switcher {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .lang-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.25rem 0.55rem;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .lang-btn.active, .lang-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #2b5876 100%);
+      color: #fff;
+      padding: 4rem 1.25rem;
+      text-align: center;
+    }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      margin-bottom: 0.75rem;
+    }
+    .project-id {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      font-family: monospace;
+    }
+    section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+    }
+    h2 {
+      font-size: 1.65rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .formula-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      text-align: center;
+    }
+    .formula-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+    .f-pill {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--primary);
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .f-pill.result {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+    .f-op { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .meta {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .module-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.1rem;
+    }
+    .quiz-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .quiz-q {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: #eff6ff; }
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      display: none;
+    }
+    footer {
+      background: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.25rem;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .eu-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .eu-flag {
+      background: #003399;
+      color: #ffcc00;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">RISE <span>Erasmus+</span></div>
+      <nav>
+        <a href="#about">O projektu</a>
+        <a href="#cascade">Kaskadni model</a>
+        <a href="#curriculum">Programi (S1–S5 i T1–T6)</a>
+        <a href="#quiz">Simulator</a>
+        <a href="#resources">Resursi i alati</a>
+      </nav>
+      <div class="lang-switcher">
+        <a href="index.html" class="lang-btn">EN</a>
+        <a href="bg.html" class="lang-btn">BG</a>
+        <a href="pt.html" class="lang-btn">PT</a>
+        <a href="sl.html" class="lang-btn">SL</a>
+        <a href="bs.html" class="lang-btn active">BS</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="badge">Erasmus+ strateško partnerstvo • 2025–2027</div>
+      <h1>Razvijanje odgovorne nezavisnosti kod mladih uzrasta 15–18 godina</h1>
+      <p>RISE podržava nastavnike, roditelje i učenike u prelasku sa pretjerane zaštite i 'spašavanja' na strukturiranu autonomiju, otpornost i vještine suočavanja.</p>
+      <div class="project-id">Erasmus+ KA220-SCH projekat (2025-1-PT01-KA220-SCH-000349625)</div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="formula-box">
+      <h2>RISE formula za odgovornu nezavisnost</h2>
+      <div class="formula-row">
+        <div class="f-pill">Sposobnost</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Odgovornost</div>
+        <div class="f-op">+</div>
+        <div class="f-pill">Podrška</div>
+        <div class="f-op">=</div>
+        <div class="f-pill result">Odgovorna nezavisnost</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 2.5rem;">
+      <h2>Partneri u konzorciju</h2>
+      <div class="grid-4">
+        <div class="card"><span class="meta">Portugal</span><h3>AEG1 i JumpIN HUB</h3></div>
+        <div class="card"><span class="meta">Slovenija</span><h3>SOLSKI i LIFE4YOU</h3></div>
+        <div class="card"><span class="meta">Bugarska</span><h3>NHSC (voditelj WP3) i NEWSKILLS</h3></div>
+        <div class="card"><span class="meta">Bosna i Hercegovina</span><h3>PRVA i EDUKOPRO (voditelj A2)</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cascade">
+    <h2>Kaskadni model implementacije</h2>
+    <div class="grid-4">
+      <div class="card"><span class="meta">30. nov – 2. dec 2026.</span><h3>1. LTTA u Plovdivu</h3><p>18 učesnika (2 nastavnika po partneru + 2 trenera) testira Kurikulum i priprema se za ulogu nacionalnih RISE trenera.</p></div>
+      <div class="card"><span class="meta">Dec 2026 – Jan 2027.</span><h3>2. Pilot obuka nastavnika</h3><p>15 nastavnika po zemlji (ukupno 60) završava 18 sati kroz 3 sesije zasnovane na Modulima M1–M7.</p></div>
+      <div class="card"><span class="meta">1. feb – 31. mar 2027.</span><h3>3. Laboratorije za osnaživanje učenika</h3><p>Najmanje 40 učenika po zemlji (ukupno 160) učestvuje u 2 laboratorije × 4 sata i provjeri nakon dvije sedmice.</p></div>
+      <div class="card"><span class="meta">Mar – Maj 2027.</span><h3>4. Unapređenja i RISE Café</h3><p>Povratne informacije ulaze u Dnevnik unapređenja (B7.1), što vodi ka poboljšanim OER materijalima i RISE Café susretima s roditeljima.</p></div>
+    </div>
+  </section>
+
+  <section id="curriculum">
+    <h2>Istraživač kurikuluma i obrazovnog programa</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('students', this)">Kurikulum za učenike (S1–S5)</button>
+      <button class="tab-btn" onclick="showTab('teachers', this)">Program za nastavnike (T1–T6)</button>
+    </div>
+    <div id="tab-students" class="module-list">
+      <div class="card"><span class="meta">Međupredmetno (S1–S5) • 35–45 min</span><h3>Otvaranje: Početak mog RISE putovanja</h3><p>Uvodi odgovornu nezavisnost i privatni profil Starting Snapshot (15 tvrdnji, bez ocjena i poređenja).</p></div>
+      <div class="card"><span class="meta">Oblast S1 • 60 min</span><h3>Modul 1: Upoznaj sebe, vjeruj sebi</h3><p>Prepoznavanje znakova stresa, korištenje RESET puta uz kartice A–F i konstruktivan unutrašnji govor.</p></div>
+      <div class="card"><span class="meta">Oblast S2 • 60 min</span><h3>Modul 2: Donosi vlastite odluke</h3><p>Dijeljenje zadataka na korake kroz 5 faza: Organizuj, Istraži, Odluči, Potraži podršku, Djeluj.</p></div>
+      <div class="card"><span class="meta">Oblast S3 • 60 min</span><h3>Modul 3: Spremni za ono što slijedi</h3><p>Planiranje bliskih ciljeva uz mapu My Future Route i prilagođavanje neočekivanim promjenama.</p></div>
+      <div class="card"><span class="meta">Oblast S4 • 60 min</span><h3>Modul 4: Pronađi svoj glas</h3><p>Vježbanje konstruktivnog samozastupanja i postavljanja granica kroz scenarije 1–4.</p></div>
+      <div class="card"><span class="meta">Oblast S5 • 60 min</span><h3>Modul 5: Nezavisni, ali ne sami</h3><p>Razlikovanje podrške od preuzimanja kontrole i mapiranje osoba od povjerenja i lokalnih službi.</p></div>
+      <div class="card"><span class="meta">Međupredmetno (S1–S5) • 35–45 min + provjera nakon 2 sedmice</span><h3>Zatvaranje: Moj RISE akcioni plan</h3><p>Poređenje početnog i završnog profila (Nekad i sad) i postavljanje dvosedmičnog ličnog cilja.</p></div>
+    </div>
+    <div id="tab-teachers" class="module-list" style="display:none;">
+      <div class="card"><span class="meta">Oblast T1</span><h3>M1: Kako pretjerana zaštita izgleda u školi</h3><p>Razlikovanje podrške i usmjeravanja od kontrole, spašavanja i preuzimanja.</p></div>
+      <div class="card"><span class="meta">Oblast T2</span><h3>M2: Od nastavničke podrške do učeničke odgovornosti</h3><p>Redizajniranje nastavnih zadataka za postepeno prenošenje odgovornosti na učenike.</p></div>
+      <div class="card"><span class="meta">Oblast T3</span><h3>M3: Eksplicitno podučavanje strategija suočavanja</h3><p>Uvježbavanje scenarija suočavanja i kreiranje menija strategija za odjeljenje.</p></div>
+      <div class="card"><span class="meta">Oblast T4</span><h3>M4: Učenički glas i samozastupanje</h3><p>Primjena rutine Pitaj, slušaj, odgovori i početaka rečenica za samozastupanje.</p></div>
+      <div class="card"><span class="meta">Oblast T5</span><h3>M5: Saradnja sa porodicama</h3><p>Komunikacija s roditeljima koja štiti autonomiju učenika i priprema za RISE Café.</p></div>
+      <div class="card"><span class="meta">Oblast T6</span><h3>M6: Sigurna nezavisnost i inkluzija</h3><p>Prilagođavanje zadataka različitim potrebama i praćenje školskih procedura zaštite.</p></div>
+      <div class="card"><span class="meta">Međupredmetno T1–T6</span><h3>M7: Planiranje i implementacija</h3><p>Kreiranje 90-dnevnog ciklusa implementacije i plana za izvođenje laboratorija.</p></div>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Mini-simulator: Podrška ili preuzimanje?</h2>
+    <div class="quiz-box">
+      <div class="quiz-q">Scenarij: Učenik od 16 godina blokira prije usmene prezentacije i kaže: 'Ne mogu ovo uraditi, molim vas ocijenite samo moje slajdove.' Koja je reakcija u duhu RISE-a?</div>
+      <button class="quiz-opt" onclick="checkAnswer(false, "Ovo je 'spašavanje' — kratkoročno uklanja nelagodu, ali sprečava učenika da razvije vještine suočavanja.")">Odmah se složiti i osloboditi ga prezentacije kako se ne bi stresirao.</button>
+      <button class="quiz-opt" onclick="checkAnswer(true, 'Tačno! Validirate emociju uz zadržavanje strukturirane odgovornosti i izbora.')">Priznati stres, podsjetiti ga na strategiju pauze (RESET) i ponuditi izbor (npr. prezentacija manjoj grupi ili korištenje podsjetnika).</button>
+      <button class="quiz-opt" onclick="checkAnswer(false, 'Ovime se traži autonomija bez podučavanja ili podrške strategijama suočavanja.')">Reći da su svi nervozni i insistirati da odmah prezentuje bez prilagodbi.</button>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Priručnik i alati za implementaciju (WP3)</h2>
+    <div class="module-list">
+      <div class="card"><span class="meta">Priručnik WP3/A3</span><h3>Dio A: Priručnik za obuku nastavnika</h3><p>Detaljni planovi sesija (3×6h) i kartice za facilitaciju učeničkih laboratorija (2×4h).</p></div>
+      <div class="card"><span class="meta">Priručnik WP3/A2</span><h3>Dio B: Set instrumenata za implementaciju</h3><p>Tok rada, GDPR pravila, indikatori kvaliteta (cilj 80% ≥ 4.0/5.0) i upitnici.</p></div>
+      <div class="card"><span class="meta">LTTA i Sesija 3</span><h3>B4.1 Obrazac za povratne informacije o aktivnostima</h3><p>Procjenjuje jasnoću, vrijeme, angažman, inkluziju i izvodljivost u učionici.</p></div>
+      <div class="card"><span class="meta">Prije i poslije obuke</span><h3>B4.3 i B4.5 Upitnici za nastavnike</h3><p>Anonimna samoprocjena T1–T6 uz lični kod (npr. MA07BA) i evaluacija obuke.</p></div>
+      <div class="card"><span class="meta">Prije Laboratorije 1</span><h3>B5.1 Informativno pismo i saglasnost roditelja</h3><p>Neosuđujuće pismo roditeljima i GDPR saglasnost za učenike mlađe od 18 godina.</p></div>
+      <div class="card"><span class="meta">Laboratorije 1 i 2</span><h3>B5.2 i B5.3 Evidencija prisustva i učenički upitnik</h3><p>Prati učešće (40 učenika/zemlja) i prikuplja anonimne ocjene učenika.</p></div>
+      <div class="card"><span class="meta">Izvještavanje i revizija</span><h3>B6.1 i B7.1 Nacionalni izvještaj i Dnevnik unapređenja</h3><p>Objedinjuje dokaze nacionalnog pilota i prijedloge za finalnu verziju OER materijala.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="eu-badge"><span class="eu-flag">★ EU ★</span> RISE – 2025-1-PT01-KA220-SCH-000349625</div>
+      <p>Sufinansirano sredstvima Evropske unije. Izneseni stavovi i mišljenja su isključivo stavovi autora i ne odražavaju nužno stavove Evropske unije ili Portugalske nacionalne agencije za Erasmus+ obrazovanje i obuku. Ni Evropska unija ni tijelo koje dodjeljuje sredstva ne mogu se smatrati odgovornim za njih.</p>
+    </div>
+  </footer>
+
+  <script>
+    function showTab(tab, btn) {
+      document.getElementById('tab-students').style.display = tab === 'students' ? 'grid' : 'none';
+      document.getElementById('tab-teachers').style.display = tab === 'teachers' ? 'grid' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function checkAnswer(isCorrect, feedbackText) {
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      fb.style.background = isCorrect ? '#dcfce7' : '#fee2e2';
+      fb.style.color = isCorrect ? '#166534' : '#991b1b';
+      fb.textContent = feedbackText;
+    }
+  </script>
+</body>
+</html>
